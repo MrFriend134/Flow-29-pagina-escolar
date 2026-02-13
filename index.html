@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolFlow 29 - Heroico Colegio Militar Número 29</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>SchoolFlow 29</h1>
+                <h2>Heroico Colegio Militar Número 29</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Nombre del Alumno</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCode">Código de Admin (Opcional)</label>
+                        <input type="text" id="adminCode" name="adminCode" placeholder="Solo para administradores">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interfaz Principal (Dashboard) -->
+    <div id="dashboardScreen" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>SchoolFlow 29</h1>
+                <div class="user-info">
+                    <div class="profile-section">
+                        <img id="userProfileImage" src="https://picsum.photos/seed/default/40/40.jpg" alt="Perfil" class="profile-image">
+                        <div class="user-details">
+                            <span id="userName" class="user-name">Usuario</span>
+                            <span id="userNickname" class="user-nickname"></span>
+                            <span id="userRole" class="role-badge">Alumno</span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button id="profileSettingsBtn" class="btn btn-secondary btn-sm">⚙️ Perfil</button>
+                        <button id="logoutBtn" class="btn btn-danger btn-sm">🚪 Salir</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <!-- Columna Izquierda - Menú -->
+            <aside class="sidebar">
+                <nav class="menu">
+                    <ul>
+                        <li><a href="#" class="menu-item active" data-section="feed">Feed Global</a></li>
+                        <li><a href="#" class="menu-item" data-section="calendar">Calendario</a></li>
+                        <li><a href="#" class="menu-item" data-section="profile">Mi Perfil</a></li>
+                        <li><a href="#" class="menu-item" data-section="users">Usuarios</a></li>
+                        <li id="adminPanelItem" class="admin-only" style="display: none;">
+                            <a href="#" class="menu-item" data-section="admin">Panel de Control de Arturo</a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Columna Central - Feed Global -->
+            <main class="main-content">
+                <section id="feedSection" class="content-section active">
+                    <h2>Feed Global</h2>
+                    
+                    <!-- Formulario de publicación -->
+                    <div class="post-form">
+                        <textarea id="postContent" placeholder="¿Qué quieres compartir?"></textarea>
+                        <div class="post-actions">
+                            <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.txt" style="display: none;">
+                            <button type="button" id="attachFileBtn" class="btn btn-secondary">Adjuntar Archivo</button>
+                            <button type="button" id="postBtn" class="btn btn-primary">Publicar</button>
+                        </div>
+                        <div id="filePreview" class="file-preview" style="display: none;"></div>
+                    </div>
+
+                    <!-- Posts existentes -->
+                    <div id="postsContainer" class="posts-container">
+                        <!-- Los posts se cargarán aquí dinámicamente -->
+                    </div>
+                </section>
+
+                <section id="calendarSection" class="content-section">
+                    <h2>Calendario de Eventos</h2>
+                    <div id="calendarEvents" class="calendar-events">
+                        <!-- Los eventos se cargarán aquí dinámicamente -->
+                    </div>
+                    
+                    <!-- Formulario para agregar eventos (solo admin) -->
+                    <div id="adminEventForm" class="admin-event-form" style="display: none;">
+                        <h3>Agregar Nuevo Evento</h3>
+                        <form id="eventForm">
+                            <div class="form-group">
+                                <label for="eventTitle">Nombre del evento:</label>
+                                <input type="text" id="eventTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDate">Fecha:</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDescription">Descripción:</label>
+                                <textarea id="eventDescription" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Agregar Evento</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="profileSection" class="content-section">
+                    <h2>Mi Perfil</h2>
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar-section">
+                                <img id="profileAvatar" src="https://picsum.photos/seed/default/120/120.jpg" alt="Avatar" class="profile-avatar">
+                                <button id="changeAvatarBtn" class="btn btn-primary">Cambiar Foto</button>
+                                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="profile-info">
+                                <h3 id="profileDisplayName">Usuario</h3>
+                                <p id="profileNickname">@usuario</p>
+                                <p id="profileDescription">Sin descripción...</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <span id="followersCount">0</span>
+                                        <span>Seguidores</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span id="followingCount">0</span>
+                                        <span>Seguidos</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span id="postsCount">0</span>
+                                        <span>Posts</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-settings">
+                            <h4>Ajustes de Perfil</h4>
+                            <form id="profileSettingsForm">
+                                <div class="form-group">
+                                    <label for="displayName">Nombre de Visualización:</label>
+                                    <input type="text" id="displayName" placeholder="Tu nombre visible">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nickname">Apodo (@usuario):</label>
+                                    <input type="text" id="nickname" placeholder="@tuapodo">
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Descripción:</label>
+                                    <textarea id="description" placeholder="Cuéntanos sobre ti..." rows="3"></textarea>
+                                </div>
+                                <div class="form-group" id="nameColorGroup">
+                                    <label for="nameColor">Color del Nombre:</label>
+                                    <input type="color" id="nameColor" value="#1e3a8a">
+                                    <small id="adminOnlyNote" style="display: none; color: var(--warning-color);">Solo administradores</small>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="usersSection" class="content-section">
+                    <h2>Usuarios</h2>
+                    <div class="users-container">
+                        <div class="users-search">
+                            <input type="text" id="userSearchInput" placeholder="Buscar usuarios..." class="search-input">
+                        </div>
+                        <div id="usersList" class="users-list">
+                            <!-- Lista de usuarios -->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="adminSection" class="content-section admin-only" style="display: none;">
+                    <h2>Panel de Control de Arturo</h2>
+                    <div class="admin-controls">
+                        <h3>Estadísticas del Sistema</h3>
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <h4>Total de Posts</h4>
+                                <span id="totalPosts">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total de Eventos</h4>
+                                <span id="totalEvents">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Usuarios Conectados</h4>
+                                <span id="totalUsers">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Visitas Totales</h4>
+                                <span id="totalVisits">0</span>
+                            </div>
+                        </div>
+                        
+                        <h3>Gestión de Eventos</h3>
+                        <div class="event-management">
+                            <h4>Agregar Nuevo Evento</h4>
+                            <form id="adminEventFormMain">
+                                <div class="form-group">
+                                    <label for="adminEventTitle">Nombre del evento:</label>
+                                    <input type="text" id="adminEventTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminEventDate">Fecha:</label>
+                                    <input type="date" id="adminEventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminEventDescription">Descripción:</label>
+                                    <textarea id="adminEventDescription" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Agregar Evento</button>
+                            </form>
+                        </div>
+                        
+                        <h3>Gestión de Usuarios</h3>
+                        <div class="user-management">
+                            <h4>Usuarios Registrados</h4>
+                            <div id="bannedUsersList" class="banned-users-list">
+                                <!-- Lista de usuarios baneados -->
+                            </div>
+                            <div class="ban-user-form">
+                                <div class="form-group">
+                                    <label for="banUserName">Nombre de usuario a banear:</label>
+                                    <input type="text" id="banUserName" placeholder="Ingrese el nombre del usuario">
+                                </div>
+                                <button id="banUserBtn" class="btn btn-danger">Banear Usuario</button>
+                            </div>
+                        </div>
+                        
+                        <h3>Acciones del Sistema</h3>
+                        <div class="admin-actions">
+                            <button id="clearPostsBtn" class="btn btn-danger">Limpiar Todos los Posts</button>
+                            <button id="clearEventsBtn" class="btn btn-danger">Limpiar Todos los Eventos</button>
+                            <button id="resetStatsBtn" class="btn btn-warning">Reiniciar Estadísticas</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Columna Derecha - Calendario -->
+            <aside class="right-sidebar">
+                <div class="calendar-widget">
+                    <h3>Calendario de Eventos</h3>
+                    <div id="miniCalendar" class="mini-calendar">
+                        <!-- Eventos del calendario se mostrarán aquí -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>©2026 Daniel Arturo</p>
+    </footer>
+
+    <script src="app-loader.js"></script>
+    <script src="debug.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui-manager.js"></script>
+    <script src="admin-extended.js"></script>
+    <script src="profile-system.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
